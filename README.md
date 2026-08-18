@@ -1,4 +1,4 @@
-# MCU Box Office & Return on Investment (ROI) Prediction
+# MCU Box Office & Return on Investment (ROI) Analytics
 
 <div align="center">
 
@@ -53,9 +53,9 @@ Investing in mega-blockbuster Hollywood productions—specifically within the **
 In the post-Phase 3 theatrical landscape, market dynamics shifted drastically. Audience attention is no longer guaranteed purely by franchise branding (franchise fatigue, streaming adoption, and critique sensitivity). While **Spider-Man: No Way Home (2021)** and **Deadpool & Wolverine (2024)** recorded immense returns, **The Marvels (2023)** suffered the first box office deficit in MCU history.
 
 This project delivers a **rigorous, leakage-free Machine Learning and Explainable AI (XAI) decision-support system** engineered to assist studio executives and investors in evaluating theatrical risk **prior to theatrical release**:
-1. **Binary Classification**: Predicts whether a production will achieve **High ROI (> 300%)** or result in **Low/Moderate ROI (< 300%)**.
-2. **Quantitative Regression**: Projects expected **Worldwide Box Office gross revenue ($M USD)**.
-3. **Explainable AI (SHAP & Decision Rules)**: Identifies exactly *why* a film is predicted to succeed or fail, isolating feature-level contributions for strategic intervention.
+1. **Binary Classification**: Evaluates whether a production will achieve **High ROI (> 300%)** or result in **Low/Moderate ROI (< 300%)**.
+2. **Quantitative Regression**: Models expected **Worldwide Box Office gross revenue ($M USD)**.
+3. **Explainable AI (SHAP & Decision Rules)**: Identifies exactly *why* a film achieves high returns or underperforms, isolating feature-level contributions for strategic intervention.
 
 ---
 
@@ -85,7 +85,7 @@ flowchart TD
 
 ## Dataset & 13 Engineered Features
 
-The dataset comprises **34 official MCU feature films** released theatrically between 2008 and 2024, engineered into **13 predictive pre-release features**:
+The dataset comprises **34 official MCU feature films** released theatrically between 2008 and 2024, engineered into **13 pre-release features**:
 
 | # | Feature Name | Data Type | Description | Business & Economic Rationale |
 |---|---|---|---|---|
@@ -120,14 +120,14 @@ Given the small sample size ($N=23$ train), standard K-Fold cross-validation suf
 ## Exploratory Data Analysis (EDA) Highlights
 
 * **Franchise Profitability Evolution**: Phase 1–3 achieved a mean ROI of **416.7%**, while Phase 4–5 dropped to **295.4%** with significant polarization.
-* **Top Predictors**: `metacritic_score` ($r = 0.65$) and `imdb_rating` ($r = 0.58$) showed the highest positive linear correlation with box office returns.
+* **Top Correlated Features**: `metacritic_score` ($r = 0.65$) and `imdb_rating` ($r = 0.58$) showed the highest positive linear correlation with box office returns.
 * **Budget Diminishing Returns**: Budgets above **$250M USD** exhibited sharply diminishing ROI returns due to extreme break-even thresholds ($>\$650\text{M}$ required worldwide).
 
 ---
 
 ## Classification Results
 
-**Task**: Binary classification predicting **High ROI (> 300%)** vs **Low/Moderate ROI (<= 300%)** on 11 out-of-sample Phase 4–5 testing movies.
+**Task**: Binary classification evaluating **High ROI (> 300%)** vs **Low/Moderate ROI (<= 300%)** on 11 out-of-sample Phase 4–5 testing movies.
 
 ### Model Benchmark (Testing Set, N=11)
 | Model | Preprocessing | Balanced Accuracy | F1-Score (Macro) | ROC-AUC | Out-of-Sample Performance |
@@ -157,7 +157,7 @@ Given the small sample size ($N=23$ train), standard K-Fold cross-validation suf
 | Regression Model | Regularization / Split | LOOCV MAE ($M) | Test MAE ($M) | Test RMSE ($M) | Test R2 | Key Characteristics |
 |---|---|:---:|:---:|:---:|:---:|---|
 | **Ridge Regression** | L2 (alpha=10.0) | **$194.99M** | **$497.70M** | **$535.21M** | **-0.2818** | Shrinks collinear features; prevents runaway coefficients |
-| **Lasso Regression** | L1 (alpha=20.0) | $197.50M | $644.46M | $704.78M | -1.2226 | High feature sparsity (zeroed out 7 redundant predictors) |
+| **Lasso Regression** | L1 (alpha=20.0) | $197.50M | $644.46M | $704.78M | -1.2226 | High feature sparsity (zeroed out 7 redundant features) |
 | **Decision Tree Regressor** | Depth = 2 | $279.90M | **$425.40M** | **$488.32M** | **-0.0670** | Non-linear partitions on runtime and budget thresholds |
 
 > **Key Takeaway**: Macro market shifts in Phase 4–5 (streaming release windows, foreign market restrictions) caused higher variance, demonstrating why **Binary Classification + SHAP Risk Profiling** provides significantly more actionable guidance than unbounded point regression.
@@ -213,7 +213,7 @@ The interactive multi-page web application is built with a custom-ordered sideba
 * **`pages/1_EDA_Overview.py`** — Phase filter, interactive Pearson correlation matrix, budget vs ROI scatter, and comprehensive data tables.
 * **`pages/2_Feature_Analysis.py`** — 13-feature distributions, brand equity scatter, and seasonal release windows donut charts.
 * **`pages/3_Classification.py`** — Dynamic threshold simulator (250%, 300%, 400%), confusion matrix heatmap, and test set probability rankings.
-* **`pages/4_Regression.py`** — Ridge, Lasso, and Decision Tree benchmarking, actual vs predicted scatter, and residual error diagnostics.
+* **`pages/4_Regression.py`** — Ridge, Lasso, and Decision Tree benchmarking, actual vs modeled scatter, and residual error diagnostics.
 * **`pages/5_XAI_Insights.py`** — 3-Tab executive suite: Global SHAP importance, film-by-film local waterfall explorer, and 3-Zone Investment Framework.
 * **`utils.py`** — Bilingual dictionary, model loaders, custom SVG icon library, and design system styling.
 
@@ -222,7 +222,7 @@ The interactive multi-page web application is built with a custom-ordered sideba
 ## Project Directory Structure
 
 ```
-mcu-boxoffice-roi-prediction/
+mcu-boxoffice-roi/
 |-- marvel_movies_dataset.csv                     # Raw MCU dataset (34 films)
 |-- requirements.txt                              # Environment dependencies
 |-- .gitignore                                    # Git ignored files & environments
@@ -274,8 +274,8 @@ mcu-boxoffice-roi-prediction/
 
 ### 2. Clone the Repository
 ```bash
-git clone https://github.com/your-username/mcu-boxoffice-roi-prediction.git
-cd mcu-boxoffice-roi-prediction
+git clone https://github.com/misbachrye/mcu-boxoffice-roi.git
+cd mcu-boxoffice-roi
 ```
 
 ### 3. Create & Activate Virtual Environment
@@ -299,7 +299,7 @@ pip install -r requirements.txt
 ```bash
 streamlit run streamlit_app/app.py
 ```
-Open **[http://localhost:8501](http://localhost:8501)** in your browser.
+The dashboard will automatically open in your default browser (or follow the URL displayed in the terminal).
 
 ### 6. Run Jupyter Notebooks (Optional)
 ```bash
